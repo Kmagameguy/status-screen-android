@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          test -n "$VERSION" || { echo "Could not read versionName" >&2; exit 1; }
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Reject re-used tags
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists. Did you forget to bump versionName?" >&2
+            exit 1
+          fi
+          if gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -qx "$TAG"; then
+            echo "A release (possibly a draft) for $TAG already exists." >&2
+            exit 1
+          fi
+
+      - name: Require passing checks
+        run: |
+          COUNT=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" \
+            --event push --status success --json databaseId --jq length)
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No successful CI run for $GITHUB_SHA yet. Wait for CI on main to finish." >&2
+            exit 1
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Decode keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.WT_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Build signed release APK
+        env:
+          ORG_GRADLE_PROJECT_WT_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          ORG_GRADLE_PROJECT_WT_KEYSTORE_PASSWORD: ${{ secrets.WT_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_WT_KEY_ALIAS: ${{ secrets.WT_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_WT_KEY_PASSWORD: ${{ secrets.WT_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Verify the APK was signed
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$APK" || { echo "No signed APK found (build fell back to unsigned?)" >&2; exit 1; }
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+      - name: Prepare release files
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/release/app-release.apk release/status-screen.apk
+          cd release
+          sha256sum status-screen.apk > SHA256SUMS.txt
+
+      - name: Create draft GitHub release
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" release/* \
+            --draft --generate-notes --target "$GITHUB_SHA" --title "$TAG"
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

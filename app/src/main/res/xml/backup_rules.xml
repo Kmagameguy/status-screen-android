@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backups are disabled (android:allowBackup="false"). These rules also exclude everything
+     explicitly, so enabling backup later cannot upload health data by accident. -->
+<full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

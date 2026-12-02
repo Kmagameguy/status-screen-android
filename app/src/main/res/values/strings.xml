@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Status Screen</string>
+
+    <!-- Shared actions -->
+    <string name="action_add">Add</string>
+    <string name="action_back">← Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_done">Done</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_save">Save</string>
+    <string name="action_update">Update</string>
+
+    <!-- Day screen -->
+    <string name="day_previous">← %1$s</string>
+    <string name="day_next">%1$s →</string>
+    <string name="nothing_to_track_title">Nothing to track</string>
+    <string name="nothing_to_track_body">Every feature is turned off. Turn some on from your profile on the web, then sync.</string>
+
+    <!-- Calories -->
+    <string name="calories_title">Calories consumed</string>
+    <string name="calories_summary">%1$s / %2$s cal</string>
+    <string name="calories_over">%1$s over</string>
+    <string name="calories_left">%1$s left</string>
+    <string name="calories_empty">Nothing logged yet today.</string>
+    <string name="calories_amount">%1$s cal</string>
+    <string name="calories_name_hint">Chicken sandwich</string>
+    <string name="calories_amount_hint">0</string>
+
+    <!-- Weight -->
+    <string name="weight_title">Weigh-in</string>
+    <string name="weight_value">%1$s lbs</string>
+    <string name="weight_hint">e.g. 182.4</string>
+    <string name="weight_log">Log weight</string>
+
+    <!-- Blood pressure -->
+    <string name="bp_title">Blood pressure</string>
+    <string name="bp_value">%1$s mm Hg</string>
+    <string name="bp_systolic">Systolic</string>
+    <string name="bp_diastolic">Diastolic</string>
+    <string name="bp_log">Log blood pressure</string>
+    <string name="bp_category_normal">Normal Blood Pressure</string>
+    <string name="bp_category_elevated">Elevated Blood Pressure</string>
+    <string name="bp_category_stage_one">Stage 1 Hypertension</string>
+    <string name="bp_category_stage_two">Stage 2 Hypertension</string>
+
+    <!-- Journal -->
+    <string name="journal_title">Journal</string>
+    <string name="journal_hint">How was your day?</string>
+    <string name="journal_save">Save note</string>
+    <string name="journal_update">Update note</string>
+    <string name="journal_remove_title">Remove journal entry?</string>
+    <string name="journal_remove_body">The note for this day will be deleted.</string>
+
+    <!-- Tags -->
+    <string name="tags_title">Tags</string>
+    <string name="tags_empty">No tags yet. Create one below.</string>
+    <string name="tags_new_hint">New tag, e.g. Headache</string>
+    <string name="tags_manage">Manage tags</string>
+    <string name="tags_delete_confirm">Delete \"%1$s\"? It is removed from every day.</string>
+    <string name="tag_error_blank">Enter a tag name.</string>
+    <string name="tag_error_too_long">Tag names can be at most %1$d characters.</string>
+    <string name="tag_error_taken">A tag named \"%1$s\" already exists.</string>
+    <string name="tag_error_missing">That tag no longer exists.</string>
+
+    <!-- Login -->
+    <string name="login_title">Status Screen</string>
+    <string name="login_subtitle">Sign in to your server</string>
+    <string name="login_server">Server address</string>
+    <string name="login_server_hint">192.168.1.50:11232</string>
+    <string name="login_server_help">An IP, hostname, or full URL. No scheme means http://</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_signing_in">Signing in…</string>
+    <string name="login_account_note">Signing in as a different account than before replaces the data stored on this device.</string>
+    <string name="error_invalid_server">That doesn\'t look like a valid server address.</string>
+    <string name="error_credentials_required">Enter your email and password.</string>
+    <string name="error_cannot_reach">Can\'t reach %1$s (%2$s)</string>
+    <string name="error_sign_in_failed">Sign-in failed.</string>
+    <string name="sync_auth_failed">The server no longer accepts this login. Please sign in again.</string>
+    <string name="login_error_credentials">Wrong email or password.</string>
+    <string name="login_error_too_many">Too many attempts. Try again in a few minutes.</string>
+    <string name="login_error_status">The server answered %1$d. Is this the right address?</string>
+    <string name="login_error_failed">Sign-in failed: %1$s</string>
+
+    <!-- Sync bar -->
+    <string name="sync_report">Report</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_syncing">Syncing…</string>
+    <string name="sync_sign_out">Sign out</string>
+    <string name="sync_retry">Retry</string>
+    <string name="sync_never">Never synced</string>
+    <string name="sync_just_now">Synced just now</string>
+    <string name="sync_relative">Synced %1$s</string>
+    <string name="sync_status_waiting">%1$s · %2$d waiting</string>
+    <string name="sync_sign_out_title">Sign out?</string>
+    <string name="sync_sign_out_clean">This removes the data stored on this device. Your synced data is downloaded again when you sign back in.</string>
+    <string name="sync_offline">Can\'t reach the server. Your changes are safe on this device and will sync later. (%1$s)</string>
+    <string name="sync_failed">Sync failed: %1$s</string>
+
+    <!-- Report -->
+    <string name="report_range_title">Report range</string>
+    <string name="report_from">From %1$s</string>
+    <string name="report_to">To %1$s</string>
+    <string name="report_last_30_days">Last 30 days</string>
+    <string name="report_last_90_days">Last 90 days</string>
+    <string name="report_last_6_months">Last 6 months</string>
+    <string name="report_last_year">Last year</string>
+    <string name="report_include_calories">Include calorie information</string>
+    <string name="report_include_weight">Include weight information</string>
+    <string name="report_include_bp">Include blood pressure information</string>
+    <string name="report_include_tags">Include daily tag information</string>
+    <string name="report_include_journal">Include journal notes</string>
+    <string name="report_title">Health summary</string>
+    <string name="report_range_line">%1$s – %2$s (%3$s)</string>
+    <string name="report_days_logged">Days with entries: %1$d of %2$d. Generated %3$s.</string>
+    <string name="report_truncated">Reports are limited to %1$d days. Showing the most recent %1$d days of your selection.</string>
+    <string name="report_blank">Nothing to show: every feature is turned off, or nothing is selected above.</string>
+    <string name="report_about_title">About this report</string>
+    <string name="report_about_1">This report summarizes self-reported health information recorded in the Status Screen app during the selected date range. Measurements and averages are based on available entries and may not represent continuous monitoring or clinical measurements.</string>
+    <string name="report_about_2">Blood pressure categories are based on the recorded systolic and diastolic values. This report is intended to support conversations with healthcare professionals and is not a substitute for medical advice or diagnosis.</string>
+    <string name="report_x_of_y">%1$d of %2$d</string>
+    <string name="report_calories_title">Calories</string>
+    <string name="report_calories_none">No food entries in this period.</string>
+    <string name="report_avg_intake">Average daily intake</string>
+    <string name="report_across">Across %1$s</string>
+    <string name="report_daily_goal">Daily goal</string>
+    <string name="report_days_over">Days over goal</string>
+    <string name="report_days_under">Days at/under goal</string>
+    <string name="report_highest_intake">Highest intake: %1$s cal on %2$s.</string>
+    <string name="report_weight_title">Weight</string>
+    <string name="report_weight_none">No weigh-ins in this period.</string>
+    <string name="report_start_weight">Starting weight</string>
+    <string name="report_end_weight">Ending weight</string>
+    <string name="report_change">Change</string>
+    <string name="report_range">Range</string>
+    <string name="report_weight_range">%1$s - %2$s lbs</string>
+    <string name="report_col_date">Date</string>
+    <string name="report_col_weight">Weight (lbs)</string>
+    <string name="report_bp_none">No blood pressure readings in this period.</string>
+    <string name="report_average">Average</string>
+    <string name="report_highest_category">Highest category</string>
+    <string name="report_lowest_category">Lowest category</string>
+    <string name="report_readings">Readings</string>
+    <string name="report_bp_detail">%1$s mm Hg • %2$s</string>
+    <string name="report_distribution">Reading distribution</string>
+    <string name="report_share">%1$d (%2$d%%)</string>
+    <string name="report_tags_title">Tagged days</string>
+    <string name="report_tags_none">No tagged days in this period.</string>
+    <string name="report_tag_line">%1$s — %2$s</string>
+    <string name="report_journal_title">Journal notes</string>
+    <string name="report_journal_none">No journal entries in this period.</string>
+</resources>

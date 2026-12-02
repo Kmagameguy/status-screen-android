@@ -1,0 +1,63 @@
+version: 2
+
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+
+    open-pull-requests-limit: 10
+
+    labels:
+      - "dependencies"
+      - "gradle"
+      - "kotlin"
+      - "gradle-wrapper"
+
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+
+    groups:
+      android-build:
+        patterns:
+          - "com.android.*"
+          - "com.google.devtools.ksp"
+
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.kotlinx*"
+
+      androidx:
+        patterns:
+          - "androidx.*"
+
+      networking:
+        patterns:
+          - "com.squareup.okhttp3:*"
+
+      testing:
+        patterns:
+          - "junit:*"
+          - "androidx.test.*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+
+    open-pull-requests-limit: 5
+
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+    commit-message:
+      prefix: "ci"

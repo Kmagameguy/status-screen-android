@@ -1,0 +1,30 @@
+# Build output
+*.iml
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+output.json
+
+# Machine-specific and IDE files
+local.properties
+.idea/
+.DS_Store
+
+# Signing material:
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Secrets
+google-services.json
+*.pem
+.env
+.env.*
