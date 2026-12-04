@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.entity.WeightEntry
@@ -61,7 +62,7 @@ internal fun WeightCard(
                     onValueChange   = { typed -> input = typed },
                     modifier        = Modifier.weight(1f),
                     singleLine      = true,
-                    placeholder     = { Text(stringResource(R.string.weight_hint)) },
+                    placeholder     = { Text(stringResource(R.string.weight_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
                 Button(onClick = {

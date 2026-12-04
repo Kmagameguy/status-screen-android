@@ -7,6 +7,9 @@
     <string name="calories_group_label">%1$s (%2$d)</string>
     <string name="calories_expand">Show each entry</string>
     <string name="calories_collapse">Hide entries</string>
+    <string name="calories_consumed_label">Consumed</string>
+    <string name="calories_goal_label">Goal</string>
+    <string name="calories_remaining_label">Remaining</string>
 
     <!-- Calendar -->
     <string name="calendar_title">Calendar</string>
