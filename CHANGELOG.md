@@ -1,0 +1,12 @@
+# CHANGELOG
+
+## Unreleased Changes
+
+## v1.1.0 - 2026-12-3
+- Enhancement: Initial theme for the app
+
+## v1.0.0 - 2026-12-1
+- Enhancement: Initial public release!
+
+## v0.2.0 - 2026-12-1
+- Enhancement: Initial working app build (pre-release/unreleased)

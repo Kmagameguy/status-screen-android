@@ -36,6 +36,8 @@ private val libraries = listOf(
     Library("Kotlin and kotlinx.coroutines", "https://kotlinlang.org/", R.string.about_license_apache),
     Library("kotlinx.serialization", "https://github.com/Kotlin/kotlinx.serialization", R.string.about_license_apache),
     Library("SQLite", "https://sqlite.org/copyright.html", R.string.about_license_public_domain),
+    Library("Jersey 25", "https://fonts.google.com/specimen/Jersey+25/license", R.string.about_license_sil_open_font),
+    Library("Nunito", "https://fonts.google.com/specimen/Nunito/license", R.string.about_license_sil_open_font)
 )
 
 @Composable
