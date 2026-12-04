@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -18,12 +17,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.entity.DayTag
 import com.kgameguy.statusscreen.model.format.Limits
 import com.kgameguy.statusscreen.model.entity.Tag
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.TagChip
 
 @Composable
 internal fun TagsCard(
@@ -53,11 +54,7 @@ internal fun TagsCard(
                 tags.forEach { tag ->
                     key(tag.uuid) {
                         val selected = tag.uuid in activeTagUuids
-                        FilterChip(
-                            selected = selected,
-                            onClick = { onToggle(tag.uuid, !selected) },
-                            label = { Text(tag.name) },
-                        )
+                        TagChip(tag.name, selected, onClick = { onToggle(tag.uuid, !selected) })
                     }
                 }
             }
@@ -69,7 +66,7 @@ internal fun TagsCard(
                 onValueChange = { typed -> newName = typed.take(Limits.MAX_TAG_NAME_LENGTH) },
                 modifier      = Modifier.weight(1f),
                 singleLine    = true,
-                placeholder   = { Text(stringResource(R.string.tags_new_hint)) },
+                placeholder   = { Text(stringResource(R.string.tags_new_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
             Button(onClick = {
                 onCreate(newName)

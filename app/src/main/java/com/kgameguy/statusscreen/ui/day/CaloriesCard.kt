@@ -2,7 +2,6 @@ package com.kgameguy.statusscreen.ui.day
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -22,12 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.day.FoodGroups
 import com.kgameguy.statusscreen.model.day.FoodSuggestion
 import com.kgameguy.statusscreen.model.entity.FoodEntry
-import com.kgameguy.statusscreen.model.format.formatCount
 import com.kgameguy.statusscreen.model.format.squish
 import com.kgameguy.statusscreen.ui.common.SectionCard
 
@@ -51,25 +50,7 @@ internal fun CaloriesCard(
     var suggestionsOpen by remember { mutableStateOf(false) }
 
     SectionCard(stringResource(R.string.calories_title)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment     = Alignment.Bottom,
-        ) {
-            Text(
-                stringResource(R.string.calories_summary, formatCount(eaten), formatCount(goal)),
-                style = MaterialTheme.typography.headlineSmall,
-                color = summaryColor,
-            )
-            Text(
-                if (over) {
-                    stringResource(R.string.calories_over, formatCount(-remaining))
-                } else {
-                    stringResource(R.string.calories_left, formatCount(remaining))
-                },
-                color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-            )
-        }
+        CaloriesTile(eaten, goal, remaining)
 
         HorizontalDivider()
 
@@ -103,14 +84,14 @@ internal fun CaloriesCard(
                         }
                     },
                 singleLine  = true,
-                placeholder = { Text(stringResource(R.string.calories_name_hint)) },
+                placeholder = { Text(stringResource(R.string.calories_name_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
             OutlinedTextField(
                 value           = calories,
                 onValueChange   = { typed -> calories = typed },
                 modifier        = Modifier.width(88.dp),
                 singleLine      = true,
-                placeholder     = { Text(stringResource(R.string.calories_amount_hint)) },
+                placeholder     = { Text(stringResource(R.string.calories_amount_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
             Button(onClick = {

@@ -1,9 +1,7 @@
 package com.kgameguy.statusscreen.ui.report
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -13,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kgameguy.statusscreen.R
+import com.kgameguy.statusscreen.ui.common.ScrollFadeRow
 import com.kgameguy.statusscreen.ui.common.SectionCard
 
 @Composable
@@ -41,7 +40,7 @@ internal fun ReportControls(vm: ReportViewModel, state: ReportUiState) {
             ) { Text(stringResource(R.string.report_to, range.end.format(reportFullDate))) }
         }
 
-        Row(Modifier.horizontalScroll(rememberScrollState())) {
+        ScrollFadeRow {
             for ((labelRes, days) in quickRanges) {
                 TextButton(onClick = { vm.useLastDays(days) }) { Text(stringResource(labelRes)) }
             }
