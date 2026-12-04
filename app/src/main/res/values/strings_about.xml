@@ -14,9 +14,10 @@
     <string name="about_source_code">Source code</string>
     <string name="about_view_license">View GPLv3</string>
 
-    <string name="about_third_party_title">Open-source software</string>
+    <string name="about_third_party_title">Open-Source Software</string>
     <string name="about_third_party_intro">This app is built with the following open-source software. Tap an entry to visit its project page.</string>
     <string name="about_license_apache">Apache License 2.0</string>
     <string name="about_license_public_domain">Public domain</string>
     <string name="about_view_apache">View Apache License 2.0</string>
+    <string name="about_license_sil_open_font">SIL Open Font License, Version 1.1</string>
 </resources>
