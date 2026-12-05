@@ -2,6 +2,10 @@
 
 ## Unreleased Changes
 
+## v1.2.0 - 2026-12-4
+- Enhancement: Replace Calorie Cards with a Fill-Bar and Chip; Add at-a-glance colorization.
+- Fix: Request confirmation when deleting BP or Weight entries
+
 ## v1.1.0 - 2026-12-3
 - Enhancement: Initial theme for the app
 

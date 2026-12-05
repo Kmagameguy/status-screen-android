@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +38,7 @@ internal fun BloodPressureCard(
     var editing by rememberSaveable { mutableStateOf(false) }
     var systolic by rememberSaveable { mutableStateOf("") }
     var diastolic by rememberSaveable { mutableStateOf("") }
+    var confirmRemove by rememberSaveable { mutableStateOf(false) }
 
     SectionCard(stringResource(R.string.bp_title)) {
         if (reading != null && !editing) {
@@ -63,7 +65,9 @@ internal fun BloodPressureCard(
                         diastolic = reading.diastolic.toString()
                         editing = true
                     }) { Text(stringResource(R.string.action_edit)) }
-                    TextButton(onClick = onRemove) { Text(stringResource(R.string.action_remove)) }
+                    TextButton(onClick = {  confirmRemove = true }) {
+                        Text(stringResource(R.string.action_remove))
+                    }
                 }
             }
         } else {
@@ -116,5 +120,24 @@ internal fun BloodPressureCard(
                 isoDate = previous.date,
             )
         }
+    }
+
+    if (confirmRemove) {
+        AlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text(stringResource(R.string.bp_remove_title)) },
+            text = { Text(stringResource(R.string.bp_remove_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRemove = false
+                    onRemove()
+                }) { Text(stringResource(R.string.action_remove)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRemove = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 }

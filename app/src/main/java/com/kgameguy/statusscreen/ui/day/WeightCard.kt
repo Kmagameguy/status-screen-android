@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -27,14 +28,10 @@ import com.kgameguy.statusscreen.ui.common.LastLoggedLine
 import com.kgameguy.statusscreen.ui.common.SectionCard
 
 @Composable
-internal fun WeightCard(
-    weight: WeightEntry?,
-    previous: WeightEntry?,
-    onSave: (Int) -> Unit,
-    onRemove: () -> Unit,
-) {
+internal fun WeightCard(weight: WeightEntry?, previous: WeightEntry?, onSave: (Int) -> Unit, onRemove: () -> Unit) {
     var editing by rememberSaveable { mutableStateOf(false) }
     var input by rememberSaveable { mutableStateOf("") }
+    var confirmRemove by rememberSaveable { mutableStateOf(false) }
 
     SectionCard(stringResource(R.string.weight_title)) {
         if (weight != null && !editing) {
@@ -52,7 +49,9 @@ internal fun WeightCard(
                         input = weight.label
                         editing = true
                     }) { Text(stringResource(R.string.action_edit)) }
-                    TextButton(onClick = onRemove) { Text(stringResource(R.string.action_remove)) }
+                    TextButton(onClick = { confirmRemove = true }) {
+                        Text(stringResource(R.string.action_remove))
+                    }
                 }
             }
         } else {
@@ -93,5 +92,24 @@ internal fun WeightCard(
                 isoDate = previous.date,
             )
         }
+    }
+
+    if (confirmRemove) {
+        AlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text(stringResource(R.string.weight_remove_title)) },
+            text = { Text(stringResource(R.string.weight_remove_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRemove = false
+                    onRemove()
+                }) { Text(stringResource(R.string.action_remove)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRemove = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 }
