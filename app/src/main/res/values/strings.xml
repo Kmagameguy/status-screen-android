@@ -32,6 +32,8 @@
     <string name="weight_value">%1$s lbs</string>
     <string name="weight_hint">e.g. 182.4</string>
     <string name="weight_log">Log Weight</string>
+    <string name="weight_remove_title">Remove weight entry?</string>
+    <string name="weight_remove_body">The weight entry for this day will be deleted.</string>
 
     <!-- Blood pressure -->
     <string name="bp_title">Blood Pressure</string>
@@ -43,6 +45,8 @@
     <string name="bp_category_elevated">Elevated Blood Pressure</string>
     <string name="bp_category_stage_one">Stage 1 Hypertension</string>
     <string name="bp_category_stage_two">Stage 2 Hypertension</string>
+    <string name="bp_remove_title">Remove blood pressure record?</string>
+    <string name="bp_remove_body">The blood pressure reading for this day will be deleted.</string>
 
     <!-- Journal -->
     <string name="journal_title">Journal</string>
