@@ -10,6 +10,11 @@
     <string name="calories_consumed_label">Consumed</string>
     <string name="calories_goal_label">Goal</string>
     <string name="calories_remaining_label">Remaining</string>
+    <string name="calories_of_goal">/ %1$s cal</string>
+    <string name="calories_status_under">Under goal</string>
+    <string name="calories_status_at">At goal</string>
+    <string name="calories_status_over">Over goal</string>
+
 
     <!-- Calendar -->
     <string name="calendar_title">Calendar</string>

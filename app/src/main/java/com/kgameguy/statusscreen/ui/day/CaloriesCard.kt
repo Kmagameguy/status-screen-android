@@ -50,7 +50,7 @@ internal fun CaloriesCard(
     var suggestionsOpen by remember { mutableStateOf(false) }
 
     SectionCard(stringResource(R.string.calories_title)) {
-        CaloriesTile(eaten, goal, remaining)
+        CaloriesBar(eaten, goal, remaining)
 
         HorizontalDivider()
 

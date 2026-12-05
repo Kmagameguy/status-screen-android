@@ -22,9 +22,6 @@
 
     <!-- Calories -->
     <string name="calories_title">Calories Consumed</string>
-    <string name="calories_summary">%1$s / %2$s cal</string>
-    <string name="calories_over">%1$s over</string>
-    <string name="calories_left">%1$s left</string>
     <string name="calories_empty">Nothing logged yet today.</string>
     <string name="calories_amount">%1$s cal</string>
     <string name="calories_name_hint">Chicken sandwich</string>
