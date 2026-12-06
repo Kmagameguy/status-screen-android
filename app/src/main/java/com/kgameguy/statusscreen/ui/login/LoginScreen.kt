@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kgameguy.statusscreen.R
+import com.kgameguy.statusscreen.ui.common.SquishButton
 import com.kgameguy.statusscreen.ui.sync.SyncNotice
 import com.kgameguy.statusscreen.ui.sync.text
 
@@ -95,7 +96,7 @@ fun LoginScreen(vm: SessionViewModel, syncNotice: SyncNotice?) {
             }
 
             Spacer(Modifier.height(16.dp))
-            Button(
+            SquishButton(
                 onClick = { vm.signIn(server, email, passwordState.text.toString()) },
                 enabled  = !state.signingIn,
                 modifier = Modifier.fillMaxWidth(),

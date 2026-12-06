@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -29,6 +28,7 @@ import com.kgameguy.statusscreen.model.day.FoodSuggestion
 import com.kgameguy.statusscreen.model.entity.FoodEntry
 import com.kgameguy.statusscreen.model.format.squish
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.SquishButton
 
 @Composable
 internal fun CaloriesCard(
@@ -94,7 +94,7 @@ internal fun CaloriesCard(
                 placeholder     = { Text(stringResource(R.string.calories_amount_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
-            Button(onClick = {
+            SquishButton(onClick = {
                 val parsedCalories = calories.toIntOrNull()
                 val cleaned = squish(name)
                 if (cleaned.isNotEmpty() && parsedCalories != null && parsedCalories >= 0) {

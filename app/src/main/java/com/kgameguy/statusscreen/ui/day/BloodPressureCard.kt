@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -25,6 +24,7 @@ import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.entity.BloodPressureReading
 import com.kgameguy.statusscreen.ui.common.LastLoggedLine
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.SquishButton
 import com.kgameguy.statusscreen.ui.common.color
 import com.kgameguy.statusscreen.ui.common.labelRes
 
@@ -95,7 +95,7 @@ internal fun BloodPressureCard(
                         Text(stringResource(R.string.action_cancel))
                     }
                 }
-                Button(
+                SquishButton(
                     onClick = {
                         val parsedSystolic = systolic.toIntOrNull()
                         val parsedDiastolic = diastolic.toIntOrNull()

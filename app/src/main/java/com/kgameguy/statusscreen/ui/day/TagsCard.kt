@@ -3,7 +3,6 @@ package com.kgameguy.statusscreen.ui.day
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,6 +23,7 @@ import com.kgameguy.statusscreen.model.entity.DayTag
 import com.kgameguy.statusscreen.model.format.Limits
 import com.kgameguy.statusscreen.model.entity.Tag
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.SquishButton
 import com.kgameguy.statusscreen.ui.common.TagChip
 
 @Composable
@@ -68,7 +68,7 @@ internal fun TagsCard(
                 singleLine    = true,
                 placeholder   = { Text(stringResource(R.string.tags_new_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
-            Button(onClick = {
+            SquishButton(onClick = {
                 onCreate(newName)
                 newName = ""
             }) { Text(stringResource(R.string.action_add)) }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,6 +18,7 @@ import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.entity.JournalEntry
 import com.kgameguy.statusscreen.model.format.Limits
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.SquishButton
 
 @Composable
 internal fun JournalCard(journal: JournalEntry?, onSave: (String) -> Unit, onRemove: () -> Unit) {
@@ -52,7 +52,7 @@ internal fun JournalCard(journal: JournalEntry?, onSave: (String) -> Unit, onRem
                         Text(stringResource(R.string.action_cancel))
                     }
                 }
-                Button(onClick = {
+                SquishButton(onClick = {
                     if (input.isNotBlank()) {
                         onSave(input)
                         input   = ""

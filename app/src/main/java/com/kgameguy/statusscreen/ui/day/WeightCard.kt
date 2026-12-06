@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -26,6 +25,7 @@ import com.kgameguy.statusscreen.model.entity.WeightEntry
 import com.kgameguy.statusscreen.model.format.parseTenths
 import com.kgameguy.statusscreen.ui.common.LastLoggedLine
 import com.kgameguy.statusscreen.ui.common.SectionCard
+import com.kgameguy.statusscreen.ui.common.SquishButton
 
 @Composable
 internal fun WeightCard(weight: WeightEntry?, last: WeightEntry?, onSave: (Int) -> Unit, onRemove: () -> Unit) {
@@ -64,7 +64,7 @@ internal fun WeightCard(weight: WeightEntry?, last: WeightEntry?, onSave: (Int) 
                     placeholder     = { Text(stringResource(R.string.weight_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
-                Button(onClick = {
+                SquishButton(onClick = {
                     val tenths = parseTenths(input)
                     if (tenths != null) {
                         onSave(tenths)
