@@ -1,7 +1,10 @@
 package com.kgameguy.statusscreen.ui.day
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,16 +13,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -27,6 +28,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.kgameguy.statusscreen.R
 import com.kgameguy.statusscreen.model.format.formatCount
+import com.kgameguy.statusscreen.ui.common.SegmentedBar
+import com.kgameguy.statusscreen.ui.common.animatedCount
 
 internal enum class CalorieStatus {
     Under, At, Over;
@@ -71,8 +74,19 @@ private fun CalorieStatus.label(): String = stringResource(
 internal fun CaloriesBar(consumed: Int, goal: Int, remaining: Int) {
     val colors = MaterialTheme.colorScheme
     val status = CalorieStatus.of(consumed, goal)
-    val statusColors = status.colors()
+    val target = status.colors()
+
+    val fill by animateColorAsState(target.fill, label = "calorie-fill")
+    val ink by animateColorAsState(target.ink, label = "calorie-ink")
+
     val progress = if (goal > 0) (consumed.toFloat() / goal).coerceIn(0f, 1f) else 0f
+    val shownProgress by animateFloatAsState(
+        targetValue   = progress,
+        animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+        label         = "calorie-progress",
+    )
+    val shownConsumed = animatedCount(consumed)
+    val shownRemaining = animatedCount(remaining)
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
@@ -83,7 +97,7 @@ internal fun CaloriesBar(consumed: Int, goal: Int, remaining: Int) {
             )
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = statusColors.ink)) { append(formatCount(consumed)) }
+                    withStyle(SpanStyle(color = ink)) { append(formatCount(shownConsumed)) }
                     withStyle(SpanStyle(color = colors.onSurfaceVariant, fontSize = MaterialTheme.typography.bodyMedium.fontSize)) {
                         append(" ")
                         append(stringResource(R.string.calories_of_goal, formatCount(goal)))
@@ -93,18 +107,12 @@ internal fun CaloriesBar(consumed: Int, goal: Int, remaining: Int) {
             )
         }
 
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(16.dp)
-                .clip(CircleShape)
-                .border(2.dp, colors.outline, CircleShape),
-            color = statusColors.fill,
-            trackColor = colors.primaryContainer,
-            strokeCap = StrokeCap.Butt,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
+        SegmentedBar(
+            target   = progress,
+            shown    = shownProgress,
+            fill     = fill,
+            track    = colors.primaryContainer,
+            modifier = Modifier.fillMaxWidth().height(20.dp),
         )
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -114,18 +122,18 @@ internal fun CaloriesBar(consumed: Int, goal: Int, remaining: Int) {
                 color = colors.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = CircleShape, color = Color.Transparent, border = BorderStroke(2.dp, statusColors.ink)) {
+                Surface(shape = CircleShape, color = Color.Transparent, border = BorderStroke(2.dp, ink)) {
                     Text(
                         status.label(),
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                         style = MaterialTheme.typography.labelSmall,
-                        color = statusColors.ink,
+                        color = ink,
                     )
                 }
                 Text(
-                    stringResource(R.string.calories_amount, formatCount(remaining)),
+                    stringResource(R.string.calories_amount, formatCount(shownRemaining)),
                     style = MaterialTheme.typography.titleMedium,
-                    color = statusColors.ink,
+                    color = ink,
                 )
             }
         }
