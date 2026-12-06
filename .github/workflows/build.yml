@@ -9,7 +9,7 @@ permissions:
   artifact-metadata: write
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
