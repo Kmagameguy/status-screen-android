@@ -3,12 +3,6 @@ name: Release
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  actions: read
-  id-token: write
-  attestations: write
-
 concurrency:
   group: release
   cancel-in-progress: false
@@ -21,6 +15,8 @@ jobs:
     permissions:
       contents: write
       actions: read
+      id-token: write
+      attestations: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
