@@ -111,7 +111,7 @@ fun DayScreen(
                 item(key = "weight-$date") {
                     WeightCard(
                         weight   = day.weight,
-                        previous = day.previousWeight,
+                        last     = day.lastWeight,
                         onSave   = vm::saveWeight,
                         onRemove = vm::removeWeight,
                     )
@@ -121,7 +121,7 @@ fun DayScreen(
                 item(key = "bp-$date") {
                     BloodPressureCard(
                         reading  = day.bloodPressure,
-                        previous = day.previousBloodPressure,
+                        last     = day.lastBloodPressure,
                         onSave   = vm::saveBloodPressure,
                         onRemove = vm::removeBloodPressure,
                     )

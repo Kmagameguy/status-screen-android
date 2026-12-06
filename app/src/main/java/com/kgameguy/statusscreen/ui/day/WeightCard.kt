@@ -28,7 +28,7 @@ import com.kgameguy.statusscreen.ui.common.LastLoggedLine
 import com.kgameguy.statusscreen.ui.common.SectionCard
 
 @Composable
-internal fun WeightCard(weight: WeightEntry?, previous: WeightEntry?, onSave: (Int) -> Unit, onRemove: () -> Unit) {
+internal fun WeightCard(weight: WeightEntry?, last: WeightEntry?, onSave: (Int) -> Unit, onRemove: () -> Unit) {
     var editing by rememberSaveable { mutableStateOf(false) }
     var input by rememberSaveable { mutableStateOf("") }
     var confirmRemove by rememberSaveable { mutableStateOf(false) }
@@ -86,10 +86,10 @@ internal fun WeightCard(weight: WeightEntry?, previous: WeightEntry?, onSave: (I
             }
         }
 
-        if (previous != null) {
+        if (last != null) {
             LastLoggedLine(
-                value   = stringResource(R.string.weight_value, previous.label),
-                isoDate = previous.date,
+                value   = stringResource(R.string.weight_value, last.label),
+                isoDate = last.date,
             )
         }
     }

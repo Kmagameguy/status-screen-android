@@ -45,8 +45,8 @@ private class Vitals(
     val foods: List<FoodEntry>,
     val weight: WeightEntry?,
     val bloodPressure: BloodPressureReading?,
-    val previousWeight: WeightEntry?,
-    val previousBloodPressure: BloodPressureReading?,
+    val lastWeight: WeightEntry?,
+    val lastBloodPressure: BloodPressureReading?,
 )
 
 private class Notes(
@@ -74,10 +74,10 @@ class RoomDayRepository(
             foods.observeForDate(key),
             weights.observeForDate(key),
             bloodPressures.observeForDate(key),
-            weights.observeLatestBefore(key),
-            bloodPressures.observeLatestBefore(key),
-        ) { foodList, weight, bloodPressure, previousWeight, previousBloodPressure ->
-            Vitals(foodList, weight, bloodPressure, previousWeight, previousBloodPressure)
+            weights.observeLatestOnOrBefore(key),
+            bloodPressures.observeLatestOnOrBefore(key),
+        ) { foodList, weight, bloodPressure, lastWeight, lastBloodPressure ->
+            Vitals(foodList, weight, bloodPressure, lastWeight, lastBloodPressure)
         }
 
         val notes = combine(
@@ -88,14 +88,14 @@ class RoomDayRepository(
 
         return combine(vitals, notes) { first, second ->
             DayData(
-                foods         = first.foods,
-                weight        = first.weight,
-                bloodPressure = first.bloodPressure,
-                journal       = second.journal,
-                tags          = second.tags,
-                dayTags       = second.dayTags,
-                previousWeight        = first.previousWeight,
-                previousBloodPressure = first.previousBloodPressure,
+                foods             = first.foods,
+                weight            = first.weight,
+                bloodPressure     = first.bloodPressure,
+                journal           = second.journal,
+                tags              = second.tags,
+                dayTags           = second.dayTags,
+                lastWeight        = first.lastWeight,
+                lastBloodPressure = first.lastBloodPressure,
             )
         }
     }
