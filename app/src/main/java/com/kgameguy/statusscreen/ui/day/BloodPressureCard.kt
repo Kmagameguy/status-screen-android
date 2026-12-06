@@ -31,7 +31,7 @@ import com.kgameguy.statusscreen.ui.common.labelRes
 @Composable
 internal fun BloodPressureCard(
     reading: BloodPressureReading?,
-    previous: BloodPressureReading?,
+    last: BloodPressureReading?,
     onSave: (Int, Int) -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -114,10 +114,10 @@ internal fun BloodPressureCard(
             }
         }
 
-        if (previous != null) {
+        if (last != null) {
             LastLoggedLine(
-                value   = stringResource(R.string.bp_value, previous.label),
-                isoDate = previous.date,
+                value   = stringResource(R.string.bp_value, last.label),
+                isoDate = last.date,
             )
         }
     }

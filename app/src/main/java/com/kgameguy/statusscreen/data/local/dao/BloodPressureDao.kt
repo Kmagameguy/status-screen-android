@@ -11,8 +11,8 @@ interface BloodPressureDao {
     @Query("SELECT * FROM blood_pressure_readings WHERE date = :date LIMIT 1")
     fun observeForDate(date: String): Flow<BloodPressureReading?>
 
-    @Query("SELECT * FROM blood_pressure_readings WHERE date < :date ORDER BY date DESC LIMIT 1")
-    fun observeLatestBefore(date: String): Flow<BloodPressureReading?>
+    @Query("SELECT * FROM blood_pressure_readings WHERE date <= :date ORDER BY date DESC LIMIT 1")
+    fun observeLatestOnOrBefore(date: String): Flow<BloodPressureReading?>
 
     @Query("SELECT date FROM blood_pressure_readings WHERE date BETWEEN :start AND :end")
     fun observeDatesBetween(start: String, end: String): Flow<List<String>>

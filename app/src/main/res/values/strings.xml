@@ -20,12 +20,14 @@
     <string name="nothing_to_track_title">Nothing to track</string>
     <string name="nothing_to_track_body">Every feature is turned off. Turn some on from your profile on the web, then sync.</string>
 
-    <!-- Calories -->
+    <!-- Calories / Food Entries -->
     <string name="calories_title">Calories Consumed</string>
     <string name="calories_empty">Nothing logged yet today.</string>
     <string name="calories_amount">%1$s cal</string>
     <string name="calories_name_hint">Chicken sandwich</string>
     <string name="calories_amount_hint">0</string>
+    <string name="calories_remove_title">Remove food entry?</string>
+    <string name="calories_remove_body">%1$s will be deleted.</string>
 
     <!-- Weight -->
     <string name="weight_title">Weigh-In</string>

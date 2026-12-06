@@ -11,8 +11,8 @@ interface WeightDao {
     @Query("SELECT * FROM weight_entries WHERE date = :date LIMIT 1")
     fun observeForDate(date: String): Flow<WeightEntry?>
 
-    @Query("SELECT * FROM weight_entries WHERE date < :date ORDER BY date DESC LIMIT 1")
-    fun observeLatestBefore(date: String): Flow<WeightEntry?>
+    @Query("SELECT * FROM weight_entries WHERE date <= :date ORDER BY date DESC LIMIT 1")
+    fun observeLatestOnOrBefore(date: String): Flow<WeightEntry?>
 
     @Query("SELECT date FROM weight_entries WHERE date BETWEEN :start AND :end")
     fun observeDatesBetween(start: String, end: String): Flow<List<String>>

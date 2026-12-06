@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,13 +49,33 @@ private fun FoodEntryRow(
     muted: Boolean = false,
 ) {
     val color = if (muted) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified
+    var confirmRemove by rememberSaveable(food.uuid) { mutableStateOf(false) }
 
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(food.name, modifier = Modifier.weight(1f), color = color)
         Text(stringResource(R.string.calories_amount, formatCount(food.calories)), color = color)
-        TextButton(onClick = { onRemove(food.uuid) }) {
+        TextButton(onClick = { confirmRemove = true }) {
             Text(stringResource(R.string.action_remove))
         }
+    }
+
+    if (confirmRemove) {
+        AlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text(stringResource(R.string.calories_remove_title)) },
+            text = { Text(stringResource(R.string.calories_remove_body, food.name)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRemove = false
+                    onRemove(food.uuid)
+                }) { Text(stringResource(R.string.action_remove)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRemove = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 }
 

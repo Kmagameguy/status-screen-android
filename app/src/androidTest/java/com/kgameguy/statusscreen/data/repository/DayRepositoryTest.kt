@@ -175,7 +175,7 @@ class DayRepositoryTest {
     }
 
     @Test
-    fun theDayCarriesTheLatestEarlierWeighInAndBloodPressure() {
+    fun theDayShowsTheLatestWeighInAndBloodPressure() {
         runBlocking {
             days.saveWeight(date.minusDays(5), 2000)
             days.saveWeight(date.minusDays(2), 1990)
@@ -184,35 +184,47 @@ class DayRepositoryTest {
 
             val day = days.observeDay(date).first()
 
-            assertEquals(1990, day.previousWeight?.tenths)
-            assertEquals("2026-11-03", day.previousWeight?.date)
-            assertEquals("118/76", day.previousBloodPressure?.label)
-            assertEquals("2026-11-02", day.previousBloodPressure?.date)
+            assertEquals(1990, day.lastWeight?.tenths)
+            assertEquals("2026-11-03", day.lastWeight?.date)
+            assertEquals("118/76", day.lastBloodPressure?.label)
+            assertEquals("2026-11-02", day.lastBloodPressure?.date)
         }
     }
 
     @Test
-    fun aDaysOwnReadingsAreNotItsPreviousOnes() {
+    fun aDaysOwnReadingsCountAsItsLastLogged() {
         runBlocking {
             days.saveWeight(date, 2000)
             days.saveBloodPressure(date, 120, 80)
 
             val day = days.observeDay(date).first()
 
-            assertNull(day.previousWeight)
-            assertNull(day.previousBloodPressure)
+            assertEquals(2000, day.lastWeight?.tenths)
+            assertEquals("120/80", day.lastBloodPressure?.label)
         }
     }
 
     @Test
-    fun thePreviousReadingUpdatesWhenAnEarlierDayIsLogged() {
+    fun loggingTheDayItselfUpdatesLastLoggedImmediately() {
+        runBlocking {
+            days.saveWeight(date.minusDays(7), 1710)
+            assertEquals(1710, days.observeDay(date).first().lastWeight?.tenths)
+
+            days.saveWeight(date, 1640)
+
+            assertEquals(1640, days.observeDay(date).first().lastWeight?.tenths)
+        }
+    }
+
+    @Test
+    fun loggingANewerEntryOnAnEarlierDayUpdatesLastLogged() {
         runBlocking {
             days.saveWeight(date.minusDays(10), 2000)
-            assertEquals(2000, days.observeDay(date).first().previousWeight?.tenths)
+            assertEquals(2000, days.observeDay(date).first().lastWeight?.tenths)
 
             days.saveWeight(date.minusDays(1), 1950)
 
-            assertEquals(1950, days.observeDay(date).first().previousWeight?.tenths)
+            assertEquals(1950, days.observeDay(date).first().lastWeight?.tenths)
         }
     }
 }

@@ -24,19 +24,19 @@ private val LightScheme = lightColorScheme(
 private val DarkScheme = darkColorScheme(
     primary = Palette.Shadow,            onPrimary = Palette.NavyDeep,
     primaryContainer = Palette.Navy,     onPrimaryContainer = Palette.Tint,
-    secondary = Color(0xFFB9CDEA),       onSecondary = Palette.NavyDeep,
+    secondary = Palette.BabyBlue,       onSecondary = Palette.NavyDeep,
     secondaryContainer = Palette.Highlight, onSecondaryContainer = Palette.Ink,
-    background = Color(0xFF0E1A38),      onBackground = Palette.Tint,
+    background = Palette.Midnight,      onBackground = Palette.Tint,
     surface = Palette.Ink,               onSurface = Palette.Tint,
-    surfaceVariant = Palette.Navy,       onSurfaceVariant = Color(0xFFB9CDEA),
-    outline = Palette.Shadow,            outlineVariant = Color(0xFF0A1228),
+    surfaceVariant = Palette.Navy,       onSurfaceVariant = Palette.BabyBlue,
+    outline = Palette.Shadow,            outlineVariant = Palette.MidnightDeep,
 )
 
 internal val StatusShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),  // text fields
+    extraSmall = RoundedCornerShape(4.dp),
     small      = RoundedCornerShape(8.dp),
     medium     = RoundedCornerShape(12.dp),
-    large      = RoundedCornerShape(12.dp), // windows
+    large      = RoundedCornerShape(12.dp),
 )
 
 @Composable
