@@ -5,6 +5,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release
@@ -96,6 +99,11 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk release/status-screen.apk
           cd release
           sha256sum status-screen.apk > SHA256SUMS.txt
+
+      - name: Generate APK attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: release/status-screen.apk
 
       - name: Create draft GitHub release
         env:
