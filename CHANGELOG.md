@@ -6,6 +6,7 @@
 - Fix: Immediately update "last-logged" values when a newer entry is logged
 - Fix: Request confirmation when deleting food entries
 - Maintenance: Re-point loose references to the theme
+- Maintenance: Only run unit tests and linting on pull requests
 
 ## v1.2.0 - 2026-12-4
 - Enhancement: Replace Calorie Cards with a Fill-Bar and Chip; Add at-a-glance colorization.
