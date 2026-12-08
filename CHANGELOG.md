@@ -2,6 +2,9 @@
 
 ## Unreleased Changes
 
+## v1.3.1 - 2026-12-7
+- Maintenance: Update some project dependencies
+
 ## v1.3.0 - 2026-12-5
 - Fix: Immediately update "last-logged" values when a newer entry is logged
 - Fix: Request confirmation when deleting food entries
